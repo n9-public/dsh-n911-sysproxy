@@ -51,6 +51,8 @@ dsh plugin --profile desktop add dsh-n911-sysproxy
 
 本地开发时，可在「插件」→「添加插件」里填写本仓库目录，或使用绝对路径安装。安装并启用后重启 DSH，插件页出现 `dsh-n911-sysproxy` 和 `enabled` 开关。
 
+从 GitHub 源码 zip 解压出的目录可以直接通过「添加插件」安装，不需要预先执行 `npm install`。插件会优先使用自身依赖，缺少本地依赖时从当前 DSH 安装目录解析 `@deepseek-ai/schemastery` 和 `undici`。
+
 从旧版 `dsh-sysproxy` 迁移时，先停用并移除旧插件，再启用 `dsh-n911-sysproxy`，避免两个插件同时改写进程路由。
 
 ## 配置

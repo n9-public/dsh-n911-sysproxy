@@ -1,0 +1,67 @@
+{
+  "name": "dsh-n911-sysproxy",
+  "version": "1.0.0",
+  "description": "Follow the Windows system proxy inside DeepSeek Harness, with a live on/off switch. Community-maintained fork for DSH 0.3.0-rc.2 and later.",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "lib",
+    "locale",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "license": "MIT",
+  "author": "Rei1mu (original author); maintained by n9-public",
+  "contributors": [
+    {
+      "name": "n9-public",
+      "url": "https://github.com/n9-public"
+    }
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/n9-public/dsh-n911-sysproxy.git"
+  },
+  "homepage": "https://github.com/n9-public/dsh-n911-sysproxy#readme",
+  "bugs": {
+    "url": "https://github.com/n9-public/dsh-n911-sysproxy/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "proxy",
+    "system-proxy",
+    "windows",
+    "n911"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "dependencies": {
+    "@deepseek-ai/schemastery": "^3.20.0",
+    "undici": "^7.29.0"
+  },
+  "devDependencies": {
+    "semver": "^7.7.2"
+  },
+  "engines": {
+    "node": ">=22",
+    "dsh": ">=0.3.0-rc.2"
+  },
+  "scripts": {
+    "test": "node --test \"ai_helper/test/*.test.mjs\""
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
+  }
+}

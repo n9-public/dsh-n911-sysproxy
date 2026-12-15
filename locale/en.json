@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "dsh-n911-sysproxy",
+    "description": "Follow the Windows system proxy for model requests, web fetch, and child processes, with a live on/off switch."
+  }
+}

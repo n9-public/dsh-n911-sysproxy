@@ -1,6 +1,7 @@
 # dsh-n911-sysproxy
 
 跟随 Windows 系统代理的 DeepSeek Harness 插件。
+本插件开源词库地址[https://github.com/n9-public/dsh-n911-sysproxy](https://github.com/n9-public/dsh-n911-sysproxy)
 
 本项目是基于 [Rei1mu/dsh-sysproxy](https://github.com/Rei1mu/dsh-sysproxy) 的社区维护分支，包名统一为 **`dsh-n911-sysproxy`**，继续兼容 DSH 0.3 系列插件接口。
 

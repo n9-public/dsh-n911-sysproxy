@@ -1,6 +1,6 @@
 {
   "name": "dsh-n911-sysproxy",
-  "version": "1.0.0",
+  "version": "0.4.0.1",
   "description": "Follow the Windows system proxy inside DeepSeek Harness, with a live on/off switch. Community-maintained fork for DSH 0.3.0-rc.2 and later.",
   "type": "module",
   "main": "lib/index.js",

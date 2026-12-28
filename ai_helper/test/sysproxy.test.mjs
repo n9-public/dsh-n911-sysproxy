@@ -102,7 +102,7 @@ test("environment policy is shaped as the host installer expects", () => {
 test("manifest and bundle metadata name the new package and DSH range", () => {
 	const manifest = readJson("package.json");
 	assert.equal(manifest.name, "dsh-n911-sysproxy");
-	assert.equal(manifest.version, "0.4.0.1");
+	assert.equal(manifest.version, "1.0.1");
 	assert.equal(manifest.engines.dsh, ">=0.3.0-rc.2 <0.4.0-0 || >=0.4.0-rc.1");
 	assert.equal(manifest.engines.node, ">=22");
 	assert.equal(manifest.dsh.bundle.patch, "./cordis.patch.yml");

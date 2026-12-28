@@ -3,17 +3,17 @@
 跟随 Windows 系统代理的 DeepSeek Harness 插件。
 本插件开源仓库地址[https://github.com/n9-public/dsh-n911-sysproxy](https://github.com/n9-public/dsh-n911-sysproxy)
 
-本项目是基于 [Rei1mu/dsh-sysproxy](https://github.com/Rei1mu/dsh-sysproxy) 的社区维护分支，包名统一为 **`dsh-n911-sysproxy`**，继续兼容 DSH 0.3 系列插件接口。
+本项目是基于 [Rei1mu/dsh-sysproxy](https://github.com/Rei1mu/dsh-sysproxy) 的社区维护分支，包名统一为 **`dsh-n911-sysproxy`**，继续兼容 DSH 0.3 系列插件接口，并已完成 DSH `0.4.0-rc.1` 的加载与配置验证。
 
 ## 兼容性
 
 | 项目 | 要求 |
 | :-- | :-- |
-| DeepSeek Harness | `>=0.3.0-rc.2`（不设上限，包含 0.3.99 等后续版本） |
+| DeepSeek Harness | `>=0.3.0-rc.2 <0.4.0-0 \|\| >=0.4.0-rc.1`（保留 0.3 线，0.4 线从 `0.4.0-rc.1` 起支持） |
 | Node.js | `>=22` |
 | 操作系统 | Windows 10 / Windows 11 |
 
-当前版本在 `0.3.0-rc.2` 上完成加载与配置验证。`engines.dsh` 不设上限，后续版本能否直接运行仍取决于 DSH 是否保持插件接口兼容。
+当前版本在 `0.3.0-rc.2` 与 `0.4.0-rc.1` 上完成加载与配置验证。`engines.dsh` 显式包含 `0.4.0-rc.1`，默认 semver 检查和 DSH 的 `includePrerelease` 检查均可通过；后续版本能否直接运行仍取决于 DSH 是否保持插件接口兼容。
 
 ## 作用
 

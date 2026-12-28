@@ -103,7 +103,7 @@ test("manifest and bundle metadata name the new package and DSH range", () => {
 	const manifest = readJson("package.json");
 	assert.equal(manifest.name, "dsh-n911-sysproxy");
 	assert.equal(manifest.version, "1.0.0");
-	assert.equal(manifest.engines.dsh, ">=0.3.0-rc.2");
+	assert.equal(manifest.engines.dsh, ">=0.3.0-rc.2 <0.4.0-0 || >=0.4.0-rc.1");
 	assert.equal(manifest.engines.node, ">=22");
 	assert.equal(manifest.dsh.bundle.patch, "./cordis.patch.yml");
 	assert.equal(manifest.dependencies["@deepseek-ai/schemastery"], "^3.20.0");
@@ -111,11 +111,14 @@ test("manifest and bundle metadata name the new package and DSH range", () => {
 	assert.equal(manifest.publishConfig.registry, "https://registry.npmjs.org/");
 	assert.equal(manifest.publishConfig.access, "public");
 
-	for (const version of ["0.3.0-rc.2", "0.3.0", "0.3.99", "0.4.0", "1.0.0"]) {
+	for (const version of ["0.3.0-rc.2", "0.3.0", "0.3.99", "0.4.0-rc.1", "0.4.0", "0.4.1", "0.5.0", "1.0.0"]) {
 		assert.equal(semver.satisfies(version, manifest.engines.dsh), true, `${version} should be compatible`);
 	}
-	for (const version of ["0.2.9", "0.3.0-rc.1"]) {
+	for (const version of ["0.2.9", "0.3.0-rc.1", "0.4.0-alpha.1"]) {
 		assert.equal(semver.satisfies(version, manifest.engines.dsh), false, `${version} should be incompatible`);
+	}
+	for (const version of ["0.4.0-rc.1", "0.4.1-rc.1", "0.5.0-rc.1", "1.0.0"]) {
+		assert.equal(semver.satisfies(version, manifest.engines.dsh, { includePrerelease: true }), true, `${version} should be compatible with DSH prerelease matching`);
 	}
 
 	for (const file of manifest.files) {
